@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black J Mastering EQ — Black J Audio</title>
+<meta name="description" content="Black J Mastering EQ: ecualizador de mastering de 4 bandas con carácter analógico, filtros estilo consola y Mid/Side. VST3 y AU para macOS y Windows.">
+<meta property="og:title" content="Black J Mastering EQ">
+<meta property="og:description" content="Ecualizador de mastering de 4 bandas con carácter analógico. VST3 · AU · macOS · Windows.">
+<meta property="og:image" content="img/blackj-mastering-eq.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+  /* =========================================================================
+     CAMBIA AQUÍ: precio, enlace de compra y correo están marcados con  ✏️
+     ========================================================================= */
+  :root {
+    --bg: #0a0b0e; --panel: #14161b; --panel2: #1b1e25; --line: #2a2e37;
+    --text: #e8eaef; --muted: #9aa1ad; --blue: #3b82ff; --blue2: #1d5fe0; --amber: #ffb347;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* header */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(10,11,14,.82);
+           backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; gap: 14px; height: 64px; }
+  header img { width: 36px; height: 36px; border-radius: 9px; }
+  .brand { font-weight: 700; letter-spacing: .04em; }
+  nav { margin-left: auto; display: flex; gap: 22px; align-items: center; font-size: 15px; }
+  nav a { text-decoration: none; color: var(--muted); }
+  nav a:hover { color: var(--text); }
+  .lang { border: 1px solid var(--line); border-radius: 999px; padding: 3px 4px; display: flex; gap: 2px; }
+  .lang button { background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px;
+                 padding: 3px 9px; border-radius: 999px; cursor: pointer; }
+  .lang button.on { background: var(--panel2); color: var(--text); }
+
+  /* hero */
+  .hero { padding: 72px 0 40px; text-align: center;
+          background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(59,130,255,.22), transparent 70%); }
+  .eyebrow { color: var(--amber); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
+  h1 { font-family: "Times New Roman", Georgia, serif; font-size: clamp(42px, 7vw, 76px); line-height: 1.05;
+       margin: 12px 0 14px; letter-spacing: .02em;
+       background: linear-gradient(#fff 0%, #dfe4ee 42%, #7c828d 50%, #c9ced8 62%, #fff 100%);
+       -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); font-size: 19px; max-width: 680px; margin: 0 auto 28px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+  .btn.primary { background: linear-gradient(var(--blue), var(--blue2)); color: #fff;
+                 box-shadow: 0 6px 24px rgba(59,130,255,.35); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+  .price { margin-top: 14px; color: var(--muted); font-size: 14px; }
+  .price b { color: var(--text); font-size: 17px; }
+  .shot { margin: 44px auto 0; max-width: 1100px; border-radius: 14px; overflow: hidden;
+          box-shadow: 0 30px 80px rgba(0,0,0,.7), 0 0 0 1px var(--line), 0 0 60px rgba(59,130,255,.15); }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  /* sections */
+  section { padding: 72px 0; }
+  h2 { font-size: 32px; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 36px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: linear-gradient(var(--panel2), var(--panel)); border: 1px solid var(--line);
+          border-radius: 14px; padding: 22px; }
+  .card .tag { display: inline-block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+               color: var(--amber); font-weight: 700; margin-bottom: 6px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0;
+           border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .specs div { padding: 18px 20px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line);
+               background: var(--panel); }
+  .specs b { display: block; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  .buy { text-align: center; background: radial-gradient(ellipse 55% 60% at 50% 100%, rgba(59,130,255,.18), transparent 70%); }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  footer nav { margin-left: auto; }
+
+  /* idioma */
+  [data-en] { }
+  html[lang="en"] .es, html[lang="es"] .en { display: none !important; }
+  @media (max-width: 720px) { nav a.hide-sm { display: none; } section { padding: 54px 0; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="img/icon-300.png" alt="Black J Audio">
+    <span class="brand">BLACK J AUDIO</span>
+    <nav>
+      <a class="hide-sm" href="#features"><span class="es">Características</span><span class="en">Features</span></a>
+      <a class="hide-sm" href="#specs"><span class="es">Especificaciones</span><span class="en">Specs</span></a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <div class="lang"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="es">Plugin de mastering</span><span class="en">Mastering plug-in</span></div>
+    <h1>Black J Mastering EQ</h1>
+    <p class="lead">
+      <span class="es">Cuatro bandas con carácter analógico, filtros estilo consola y Mid/Side. Peso en el grave, cuerpo en los medios y aire en los agudos, en una sola pantalla.</span>
+      <span class="en">Four bands of analog-style character, console-style filters and Mid/Side. Weight in the lows, body in the mids and air on top, all on one panel.</span>
+    </p>
+    <div class="cta">
+      <!-- ✏️ Pon aquí el enlace de compra de Freemius -->
+      <a class="btn primary" href="#buy"><span class="es">Comprar</span><span class="en">Buy now</span></a>
+      <a class="btn ghost" href="#features"><span class="es">Ver características</span><span class="en">See features</span></a>
+    </div>
+    <!-- ✏️ Precio -->
+    <div class="price"><span class="es">Licencia perpetua ·</span><span class="en">Perpetual license ·</span> <b>USD 49</b></div>
+    <div class="shot"><img src="img/blackj-mastering-eq.jpg" width="2200" height="1100" alt="Black J Mastering EQ"></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2><span class="es">Cada banda, un carácter</span><span class="en">Every band has its own character</span></h2>
+    <p class="sub"><span class="es">Cada sección está modelada sobre un tipo distinto de ecualizador clásico de estudio.</span><span class="en">Each section is modelled on a different kind of classic studio equalizer.</span></p>
+    <div class="grid">
+      <div class="card"><span class="tag">Low</span>
+        <h3><span class="es">Graves estilo pasivo</span><span class="en">Passive-style low end</span></h3>
+        <p><span class="es">Realce y atenuación independientes en 20, 30, 60 y 100 Hz. Úsalos juntos para más peso sin barro. Modo Stereo, Mid o Side.</span><span class="en">Independent boost and attenuation at 20, 30, 60 and 100 Hz. Use both together for weight without mud. Stereo, Mid or Side mode.</span></p></div>
+      <div class="card"><span class="tag">Mid</span>
+        <h3><span class="es">Medios musicales</span><span class="en">Musical mids</span></h3>
+        <p><span class="es">Once frecuencias de 22 Hz a 1 kHz. El ancho y la ganancia interactúan como en un circuito pasivo. Campana o shelf.</span><span class="en">Eleven frequencies from 22 Hz to 1 kHz. Bandwidth and gain interact like a passive circuit. Bell or shelf.</span></p></div>
+      <div class="card"><span class="tag">Mid High</span>
+        <h3><span class="es">Precisión de mastering</span><span class="en">Mastering precision</span></h3>
+        <p><span class="es">21 frecuencias, ganancia por pasos de ±8 dB y Q de ancho constante que no cambia con la ganancia. Modo Stereo o Side.</span><span class="en">21 frequencies, stepped ±8 dB gain and constant-width Q that does not change with gain. Stereo or Side mode.</span></p></div>
+      <div class="card"><span class="tag">High</span>
+        <h3><span class="es">Air band</span><span class="en">Air band</span></h3>
+        <p><span class="es">Brillo abierto y suave en 2.5, 5, 10, 15, 20 o 40 kHz, más un shelf de 2.5 kHz para presencia.</span><span class="en">Smooth, open top end at 2.5, 5, 10, 15, 20 or 40 kHz, plus a 2.5 kHz shelf for presence.</span></p></div>
+      <div class="card"><span class="tag">Filters</span>
+        <h3><span class="es">Filtros estilo consola</span><span class="en">Console-style filters</span></h3>
+        <p><span class="es">Paso alto de 18 dB/oct (20–350 Hz) y paso bajo de 12 dB/oct (3–18 kHz) para limpiar el subgrave y suavizar los agudos.</span><span class="en">18 dB/oct high-pass (20–350 Hz) and 12 dB/oct low-pass (3–18 kHz) to clean up the sub and tame the top.</span></p></div>
+      <div class="card"><span class="tag">Workflow</span>
+        <h3><span class="es">Hecho para mastering</span><span class="en">Built for mastering</span></h3>
+        <p><span class="es">Comparación A/B, bypass por banda, input/output, medidores de pico y sobremuestreo interno para curvas analógicas hasta arriba.</span><span class="en">A/B compare, per-band bypass, input/output trim, peak meters and internal oversampling for analog curves all the way up.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="specs" style="padding-top:0">
+  <div class="wrap">
+    <h2><span class="es">Especificaciones</span><span class="en">Specifications</span></h2>
+    <p class="sub"><span class="es">Funciona en los DAW más usados.</span><span class="en">Works in all major DAWs.</span></p>
+    <div class="specs">
+      <div><b><span class="es">Formatos</span><span class="en">Formats</span></b>VST3 · AU · Standalone</div>
+      <div><b>macOS</b><span class="es">11 o superior · Apple Silicon e Intel</span><span class="en">11 or later · Apple Silicon &amp; Intel</span></div>
+      <div><b>Windows</b><span class="es">10 / 11 · 64 bits</span><span class="en">10 / 11 · 64-bit</span></div>
+      <div><b><span class="es">Probado en</span><span class="en">Tested in</span></b>Logic Pro</div>
+      <div><b><span class="es">Canales</span><span class="en">Channels</span></b><span class="es">Mono y estéreo</span><span class="en">Mono &amp; stereo</span></div>
+      <div><b><span class="es">Licencia</span><span class="en">License</span></b><span class="es">Perpetua · 2 computadoras</span><span class="en">Perpetual · 2 computers</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <p class="sub"></p>
+    <details><summary><span class="es">¿Cómo recibo el plugin?</span><span class="en">How do I get the plug-in?</span></summary>
+      <p><span class="es">Después de la compra recibes por correo el enlace de descarga del instalador y tu número de licencia.</span><span class="en">After purchase you receive an e-mail with the installer download link and your license key.</span></p></details>
+    <details><summary><span class="es">¿En cuántas computadoras puedo usarlo?</span><span class="en">On how many computers can I use it?</span></summary>
+      <p><span class="es">Cada licencia se puede activar en 2 computadoras a la vez. Puedes desactivar una para pasarla a otra.</span><span class="en">Each license can be active on 2 computers at a time. You can deactivate one to move it to another.</span></p></details>
+    <details><summary><span class="es">¿Funciona en Pro Tools?</span><span class="en">Does it work in Pro Tools?</span></summary>
+      <p><span class="es">La versión AAX para Pro Tools está en camino. Por ahora funciona como VST3 y AU.</span><span class="en">The AAX version for Pro Tools is on its way. For now it runs as VST3 and AU.</span></p></details>
+    <details><summary><span class="es">¿Tiene devolución?</span><span class="en">Can I get a refund?</span></summary>
+      <p><span class="es">Sí, consulta nuestra <a href="refunds.html">política de reembolsos</a>.</span><span class="en">Yes, see our <a href="refunds.html">refund policy</a>.</span></p></details>
+  </div>
+</section>
+
+<section id="buy" class="buy">
+  <div class="wrap">
+    <h2><span class="es">Llévalo a tu estudio</span><span class="en">Bring it to your studio</span></h2>
+    <p class="sub"><span class="es">Pago seguro. Impuestos incluidos según tu país.</span><span class="en">Secure checkout. Taxes handled for your country.</span></p>
+    <!-- ✏️ Enlace de compra de Freemius y precio -->
+    <a class="btn primary" href="#"><span class="es">Comprar — USD 49</span><span class="en">Buy — USD 49</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Black J Audio</span>
+    <!-- ✏️ Tu correo de contacto -->
+    <a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a>
+    <nav>
+      <a href="terms.html"><span class="es">Términos</span><span class="en">Terms</span></a>
+      <a href="privacy.html"><span class="es">Privacidad</span><span class="en">Privacy</span></a>
+      <a href="refunds.html"><span class="es">Reembolsos</span><span class="en">Refunds</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+    try { localStorage.setItem('bj-lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+  let saved = null;
+  try { saved = localStorage.getItem('bj-lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || 'es').startsWith('es') ? 'es' : 'en'));
+</script>
+</body>
+</html>
